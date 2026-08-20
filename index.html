@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lumora Solar — Clean Energy for Homes &amp; Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:#f59e0b; --sun-deep:#ea580c; --gold:#fbbf24;
+  --navy:#0d2438; --navy-deep:#081521;
+  --ink:#1c1509; --paper:#fffaf3; --panel:#ffffff;
+  --muted:#6b5f4e; --line: rgba(28,21,9,0.12);
+  --max: 1140px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth; overflow-x:hidden;}
+body{font-family:'Inter', sans-serif; color:var(--ink); background:var(--paper); line-height:1.65; overflow-x:hidden; -webkit-font-smoothing:antialiased;}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 20px;}
+h1,h2,h3,.display{font-family:'Space Grotesk', sans-serif; font-weight:700; letter-spacing:-0.01em; line-height:1.08; color:var(--navy);}
+.mono{font-family:'JetBrains Mono', monospace; letter-spacing:0.06em;}
+
+.reveal{opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease;}
+.reveal.in-view{opacity:1; transform:translateY(0);}
+.stagger > *{opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease;}
+.stagger.in-view > *{opacity:1; transform:translateY(0);}
+.stagger.in-view > *:nth-child(1){transition-delay:.03s;}
+.stagger.in-view > *:nth-child(2){transition-delay:.09s;}
+.stagger.in-view > *:nth-child(3){transition-delay:.15s;}
+.stagger.in-view > *:nth-child(4){transition-delay:.21s;}
+.stagger.in-view > *:nth-child(5){transition-delay:.27s;}
+.stagger.in-view > *:nth-child(6){transition-delay:.33s;}
+
+header{position:sticky; top:0; z-index:100; background:rgba(255,250,243,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+nav{display:flex; align-items:center; justify-content:space-between; padding:14px 20px; max-width:var(--max); margin:0 auto;}
+.brand{display:flex; align-items:center; gap:9px; font-family:'Space Grotesk'; font-weight:700; font-size:18px; color:var(--navy);}
+.brand .sun-mark{width:26px; height:26px; flex-shrink:0;}
+.nav-links{display:flex; gap:24px; align-items:center;}
+.nav-links a{font-size:14px; font-weight:600; color:var(--navy); position:relative; padding:4px 0;}
+.nav-links a::after{content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--sun-deep); transition:width .25s ease;}
+.nav-links a:hover::after, .nav-links a.active::after{width:100%;}
+.nav-links a.active{color:var(--sun-deep);}
+.nav-cta{background:linear-gradient(120deg, var(--sun), var(--sun-deep)); color:#fff !important; padding:10px 20px; border-radius:100px; font-size:13.5px; font-weight:700;}
+.nav-cta::after{display:none !important;}
+.nav-cta:hover{filter:brightness(1.05);}
+.nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+.nav-toggle span{display:block; width:22px; height:2px; background:var(--navy); margin:5px 0; border-radius:2px;}
+
+.hero{position:relative; padding:56px 0 48px; overflow:hidden; background:linear-gradient(180deg, #fff6e6 0%, var(--paper) 100%);}
+.sunburst{position:absolute; top:-160px; right:-160px; width:380px; height:380px; z-index:0; opacity:0.5; animation:spin 40s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.hero-grid{position:relative; z-index:1; display:grid; gap:30px; align-items:center;}
+.hero-eyebrow{font-family:'JetBrains Mono'; font-size:12px; color:var(--sun-deep); display:flex; align-items:center; gap:9px; margin-bottom:14px;}
+.hero-eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--sun-deep); animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;} 50%{opacity:.3;}}
+.hero h1{font-size:clamp(30px,7.5vw,50px); margin-bottom:12px;}
+.hero h1 .accent{color:var(--sun-deep);}
+.hero-sub{font-size:15px; color:var(--muted); max-width:460px; margin-bottom:24px;}
+.hero-actions{display:flex; gap:12px; flex-wrap:wrap;}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 22px; border-radius:100px; font-size:14px; font-weight:700; cursor:pointer; border:1.5px solid transparent; transition:all .2s ease;}
+.btn.primary{background:linear-gradient(120deg, var(--sun), var(--sun-deep)); color:#fff;}
+.btn.primary:hover{transform:translateY(-2px); box-shadow:0 14px 28px -14px rgba(234,88,12,0.5);}
+.btn.ghost{background:transparent; color:var(--navy); border-color:var(--line);}
+.btn.ghost:hover{border-color:var(--navy);}
+.btn.dark{background:var(--navy); color:#fff;}
+.btn.dark:hover{background:var(--navy-deep);}
+
+.stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:32px;}
+.stat-card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 10px; text-align:center;}
+.stat-card .num{font-family:'Space Grotesk'; font-weight:700; font-size:20px; color:var(--sun-deep);}
+.stat-card .lab{font-size:10px; color:var(--muted); margin-top:2px; font-family:'JetBrains Mono'; letter-spacing:0.02em;}
+
+.panel-strip{height:30px; background:repeating-linear-gradient(90deg, var(--navy) 0, var(--navy) 38px, var(--navy-deep) 38px, var(--navy-deep) 40px); position:relative; overflow:hidden;}
+.panel-strip::after{content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg, transparent 0, transparent 14px, rgba(255,255,255,0.06) 14px, rgba(255,255,255,0.06) 15px);}
+
+.page-banner{background:var(--navy); color:#fff; padding:44px 0 34px; position:relative; overflow:hidden;}
+.page-banner::before{content:""; position:absolute; inset:0; background-image:radial-gradient(circle at 85% 20%, rgba(245,158,11,0.25), transparent 45%);}
+.page-banner .wrap{position:relative; z-index:1;}
+.page-banner .eyebrow{font-family:'JetBrains Mono'; font-size:11.5px; color:var(--gold); margin-bottom:10px;}
+.page-banner h1{color:#fff; font-size:clamp(26px,6vw,40px);}
+.page-banner p{color:rgba(255,255,255,0.72); margin-top:10px; font-size:14px; max-width:420px;}
+
+section{padding:56px 0;}
+.section-head{margin-bottom:32px;}
+.section-eyebrow{font-family:'JetBrains Mono'; font-size:11.5px; color:var(--sun-deep); margin-bottom:10px;}
+.section-head h2{font-size:clamp(24px,5vw,34px);}
+.section-head p{margin-top:12px; font-size:14px; color:var(--muted); max-width:460px;}
+
+.card-grid{display:grid; gap:16px;}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px 20px; transition:transform .25s ease, box-shadow .25s ease;}
+.card:hover{transform:translateY(-4px); box-shadow:0 20px 40px -22px rgba(28,21,9,0.25);}
+.card .icon-wrap{width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg, var(--sun), var(--sun-deep)); display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+.card .icon-wrap svg{width:21px; height:21px; stroke:#fff;}
+.card h3{font-size:16.5px; margin-bottom:8px;}
+.card p{font-size:13.5px; color:var(--muted);}
+
+.process-list{list-style:none;}
+.process-list li{display:grid; grid-template-columns:40px 1fr; gap:14px; padding:18px 0; border-bottom:1px solid var(--line);}
+.process-list li:first-child{padding-top:0;}
+.process-list .step-num{width:36px; height:36px; border-radius:50%; background:var(--navy); color:var(--gold); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:13px;}
+.process-list h4{font-size:16px; margin-bottom:4px;}
+.process-list p{font-size:13.5px; color:var(--muted);}
+
+.projects-section{background:var(--navy); color:#fff;}
+.projects-section .section-head h2{color:#fff;}
+.projects-section .section-head p{color:rgba(255,255,255,0.65);}
+.projects-section .section-eyebrow{color:var(--gold);}
+.proj-grid{display:grid; gap:16px;}
+.proj-card{background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:16px; overflow:hidden;}
+.proj-visual{height:140px; position:relative; overflow:hidden;}
+.proj-visual svg{width:100%; height:100%;}
+.proj-body{padding:16px 16px 18px;}
+.proj-body .tag{font-family:'JetBrains Mono'; font-size:10px; color:var(--gold); text-transform:uppercase; letter-spacing:0.06em;}
+.proj-body h3{color:#fff; font-size:16px; margin:7px 0 6px;}
+.proj-body p{color:rgba(255,255,255,0.6); font-size:12.5px;}
+.proj-stats{display:flex; gap:14px; margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1);}
+.proj-stats div .v{font-family:'Space Grotesk'; font-weight:700; font-size:14.5px; color:var(--gold);}
+.proj-stats div .l{font-family:'JetBrains Mono'; font-size:9px; color:rgba(255,255,255,0.5);}
+
+.testi-card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:14px;}
+.testi-card p{font-size:13.5px; color:var(--ink); margin-bottom:14px; font-style:italic;}
+.testi-who{display:flex; align-items:center; gap:10px;}
+.testi-avatar{width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg, var(--sun), var(--sun-deep)); display:flex; align-items:center; justify-content:center; color:#fff; font-family:'Space Grotesk'; font-weight:700; font-size:12.5px; flex-shrink:0;}
+.testi-name{font-size:13px; font-weight:600;}
+.testi-loc{font-size:11px; color:var(--muted);}
+
+.form-card{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px 20px;}
+.form-row{display:grid; gap:16px; margin-bottom:0;}
+.field{margin-bottom:16px;}
+.field label{display:block; font-size:13px; font-weight:700; margin-bottom:7px; color:var(--navy);}
+.field input, .field select, .field textarea{width:100%; border:1px solid var(--line); background:#fff; border-radius:10px; padding:12px 14px; font-family:'Inter'; font-size:14px; color:var(--ink);}
+.field textarea{resize:vertical; min-height:80px;}
+.field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--sun-deep); outline-offset:1px; border-color:var(--sun-deep);}
+.form-card .btn{width:100%;}
+.form-note{font-size:11.5px; color:var(--muted); margin-top:12px; text-align:center;}
+
+.contact-info-grid{display:grid; gap:14px; margin-bottom:26px;}
+.contact-info-card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:15px 16px; display:flex; gap:13px; align-items:flex-start;}
+.contact-info-card .ic{width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg, var(--sun), var(--sun-deep)); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.contact-info-card .ic svg{width:17px; height:17px; stroke:#fff;}
+.contact-info-card .lab{font-family:'JetBrains Mono'; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;}
+.contact-info-card .val{font-size:14px; font-weight:600; margin-top:3px;}
+.map-frame{border:1px solid var(--line); border-radius:14px; overflow:hidden; height:200px;}
+.map-frame iframe{width:100%; height:100%; border:0;}
+
+.wa-float{position:fixed; bottom:78px; right:16px; z-index:200; background:#25D366; width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,0.25);}
+
+.bottom-nav{position:fixed; left:0; right:0; bottom:0; z-index:150; background:var(--navy); display:flex; justify-content:space-between; padding:8px 4px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid rgba(255,255,255,0.08);}
+.bottom-nav a{flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 2px; color:rgba(255,255,255,0.55); font-family:'JetBrains Mono'; font-size:8.5px; text-transform:uppercase;}
+.bottom-nav a svg{width:17px; height:17px; stroke:currentColor;}
+.bottom-nav a.active{color:var(--gold);}
+body{padding-bottom:58px;}
+
+footer{background:var(--navy-deep); color:rgba(255,255,255,0.6); padding:32px 0 60px;}
+.foot-grid{display:flex; flex-direction:column; gap:16px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:20px; margin-bottom:14px;}
+.foot-brand{display:flex; align-items:center; gap:9px; color:#fff; font-family:'Space Grotesk'; font-weight:700; font-size:15px;}
+.foot-links{display:flex; flex-wrap:wrap; gap:14px;}
+.foot-links a{font-size:12px; text-transform:uppercase; letter-spacing:0.03em;}
+.foot-links a:hover{color:var(--gold);}
+.foot-bottom{display:flex; flex-direction:column; gap:6px; font-size:11px;}
+.foot-credit{color:rgba(255,255,255,0.5);}
+.foot-credit a{color:var(--gold); font-weight:600; text-decoration:underline; text-underline-offset:2px; display:inline-flex; align-items:center; gap:5px;}
+.foot-credit a:hover{color:var(--sun);}
+
+@media (min-width: 700px){
+  .hero-grid{grid-template-columns:1.1fr 0.9fr;}
+  .card-grid.cols-3{grid-template-columns:repeat(3,1fr);}
+  .card-grid.cols-2{grid-template-columns:repeat(2,1fr);}
+  .proj-grid{grid-template-columns:repeat(2,1fr);}
+  .contact-info-grid{grid-template-columns:repeat(2,1fr);}
+  .form-row.two{grid-template-columns:1fr 1fr;}
+  .foot-grid{flex-direction:row; justify-content:space-between; align-items:center;}
+  .foot-bottom{flex-direction:row; justify-content:space-between;}
+  .bottom-nav{display:none;}
+  body{padding-bottom:0;}
+  .nav-links{position:static !important; transform:none !important; flex-direction:row !important; padding:0 !important; background:none !important;}
+}
+@media (max-width: 699px){
+  .nav-links{position:fixed; top:64px; left:0; right:0; bottom:60px; background:var(--paper); flex-direction:column; align-items:flex-start; padding:26px 20px; gap:18px; transform:translateX(100%); transition:transform .3s ease; overflow-y:auto; z-index:99;}
+  .nav-links.open{transform:translateX(0);}
+  .nav-toggle{display:block;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;} *{animation:none !important; transition:none !important;}
+  .reveal, .stagger > *{opacity:1; transform:none;}
+}
+
+.page{display:none;}
+.page.active{display:block;}
+
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home" data-nav="home" class="brand">
+      <svg class="sun-mark" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="#EA580C"/><g stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v2.5"/><path d="M12 19.5V22"/><path d="M22 12h-2.5"/><path d="M4.5 12H2"/><path d="M18.7 5.3l-1.8 1.8"/><path d="M7.1 16.9l-1.8 1.8"/><path d="M18.7 18.7l-1.8-1.8"/><path d="M7.1 7.1L5.3 5.3"/></g></svg>
+      Lumora Solar
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <a href="#contact" data-nav="contact" data-anchor="booking" class="nav-cta">Book Now</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main class="page active" id="page-home">
+<section class="hero">
+  <svg class="sunburst" viewBox="0 0 200 200"><g fill="none" stroke="#F59E0B" stroke-width="1.5" opacity="0.6">
+    <circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="90"/>
+    <path d="M100 5v20M100 175v20M5 100h20M175 100h20M29 29l14 14M157 157l14 14M29 171l14-14M157 43l14-14"/>
+  </g></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-eyebrow"><span class="dot"></span>Now booking free site surveys</div>
+      <h1>Power your home with <span class="accent">real sunlight.</span></h1>
+      <p class="hero-sub">Lumora Solar designs, installs and maintains solar power systems for homes and businesses — cutting your electricity bills and keeping the lights on, even when the grid can't.</p>
+      <div class="hero-actions">
+        <a href="#contact" data-nav="contact" data-anchor="booking" class="btn primary">Book a Free Survey</a>
+        <a href="#services" data-nav="services" class="btn ghost">Our Services</a>
+      </div>
+      <div class="stat-row reveal">
+        <div class="stat-card"><div class="num"><span data-count="500" data-suffix="+">0</span></div><div class="lab">Installs done</div></div>
+        <div class="stat-card"><div class="num"><span data-count="30" data-suffix="%">0</span></div><div class="lab">Avg. bill cut</div></div>
+        <div class="stat-card"><div class="num"><span data-count="10" data-suffix="yr">0</span></div><div class="lab">Warranty</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="panel-strip"></div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">why lumora</div>
+      <h2>Solar that actually pays off</h2>
+      <p>Every system we install is sized to your real usage — not oversold, not undersized.</p>
+    </div>
+    <div class="card-grid cols-3 stagger">
+      <div class="card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 11-14h-7l1-6z"/></svg></div>
+        <h3>Cut your bills</h3>
+        <p>Generate your own power and rely far less on expensive, unstable grid electricity.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg></div>
+        <h3>Built to last</h3>
+        <p>Tier-1 panels and a 10-year workmanship warranty, installed by trained technicians.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3>Power through outages</h3>
+        <p>Add battery backup so your home stays powered when the grid goes down.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">recent work</div>
+      <h2>A few systems we've installed</h2>
+      <p>From single homes to small commercial sites.</p>
+    </div>
+    <div class="proj-grid stagger">
+      <div class="proj-card">
+        <div class="proj-visual" style="background:linear-gradient(135deg,#1a3a55,#0d2438);">
+          <svg viewBox="0 0 300 140" preserveAspectRatio="none" width="100%" height="100%">
+            <rect width="300" height="140" fill="#0d2438"/>
+            <g fill="#f59e0b" opacity="0.85">
+              <rect x="20" y="40" width="60" height="36" rx="2"/><rect x="90" y="40" width="60" height="36" rx="2"/><rect x="160" y="40" width="60" height="36" rx="2"/>
+              <rect x="20" y="80" width="60" height="36" rx="2"/><rect x="90" y="80" width="60" height="36" rx="2"/><rect x="160" y="80" width="60" height="36" rx="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <span class="tag">Residential · Enugu</span>
+          <h3>5kW Rooftop System</h3>
+          <p>Full home coverage with battery backup for a family residence.</p>
+          <div class="proj-stats"><div><div class="v">5kW</div><div class="l">System size</div></div><div><div class="v">40%</div><div class="l">Bill reduction</div></div></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-visual" style="background:linear-gradient(135deg,#3a2a10,#0d2438);">
+          <svg viewBox="0 0 300 140" preserveAspectRatio="none" width="100%" height="100%">
+            <rect width="300" height="140" fill="#0d2438"/>
+            <g fill="#fbbf24" opacity="0.85">
+              <rect x="15" y="30" width="40" height="28" rx="2"/><rect x="60" y="30" width="40" height="28" rx="2"/><rect x="105" y="30" width="40" height="28" rx="2"/><rect x="150" y="30" width="40" height="28" rx="2"/><rect x="195" y="30" width="40" height="28" rx="2"/>
+              <rect x="15" y="62" width="40" height="28" rx="2"/><rect x="60" y="62" width="40" height="28" rx="2"/><rect x="105" y="62" width="40" height="28" rx="2"/><rect x="150" y="62" width="40" height="28" rx="2"/><rect x="195" y="62" width="40" height="28" rx="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <span class="tag">Commercial · Awka</span>
+          <h3>15kW Business Array</h3>
+          <p>Rooftop install for a retail shop with high daytime energy use.</p>
+          <div class="proj-stats"><div><div class="v">15kW</div><div class="l">System size</div></div><div><div class="v">55%</div><div class="l">Bill reduction</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:30px;"><a href="#projects" data-nav="projects" class="btn primary">See All Projects</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">process</div>
+      <h2>How it works</h2>
+    </div>
+    <ol class="process-list reveal">
+      <li><span class="step-num">1</span><div><h4>Free site survey</h4><p>We assess your roof, usage and budget — no obligation.</p></div></li>
+      <li><span class="step-num">2</span><div><h4>Custom design</h4><p>You get a system sized exactly to your needs and a clear quote.</p></div></li>
+      <li><span class="step-num">3</span><div><h4>Professional install</h4><p>Certified technicians install and test everything on-site.</p></div></li>
+      <li><span class="step-num">4</span><div><h4>Ongoing support</h4><p>Maintenance and monitoring so your system keeps performing.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section style="background:var(--navy); color:#fff; text-align:center; padding:56px 20px;">
+  <div class="wrap reveal">
+    <h2 style="color:#fff; margin-bottom:12px;">Ready to go solar?</h2>
+    <p style="color:rgba(255,255,255,0.7); margin-bottom:26px; max-width:420px; margin-left:auto; margin-right:auto;">Book a free site survey and get a no-obligation quote this week.</p>
+    <a href="#contact" data-nav="contact" data-anchor="booking" class="btn primary">Book Your Free Survey</a>
+  </div>
+</section>
+</main>
+
+<main class="page" id="page-about">
+<div class="page-banner">
+  <div class="wrap">
+    <div class="eyebrow">About Lumora Solar</div>
+    <h1>Bringing reliable power to every roof.</h1>
+    <p>We started Lumora Solar to make clean, dependable energy accessible to homes and businesses tired of relying on an unstable grid.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">our story</div>
+      <h2>Why we do this</h2>
+    </div>
+    <p style="font-size:14.5px; color:var(--muted); max-width:560px; margin-bottom:16px;" class="reveal">Lumora Solar was founded on a simple frustration: too many homes and small businesses lose hours of productivity — and money — to power outages that shouldn't have to happen. We set out to build a company that installs solar systems the right way: properly sized, honestly priced, and built to last.</p>
+    <p style="font-size:14.5px; color:var(--muted); max-width:560px;" class="reveal">Every system we design starts with understanding how you actually use power, not a one-size-fits-all package. That's how we keep our installs efficient and our customers genuinely satisfied.</p>
+  </div>
+</section>
+
+<div class="panel-strip"></div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">what drives us</div>
+      <h2>Our values</h2>
+    </div>
+    <div class="card-grid cols-3 stagger">
+      <div class="card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div>
+        <h3>Honesty first</h3>
+        <p>Transparent pricing and realistic expectations — no oversold systems, no hidden costs.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4.5L6 21l1.5-7.5L2 9h7z"/></svg></div>
+        <h3>Quality installs</h3>
+        <p>Trained technicians, tier-1 components, and installs that are checked and tested properly.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Real support</h3>
+        <p>We stay reachable after installation — maintenance, questions, and monitoring included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">by the numbers</div>
+      <h2>Lumora Solar today</h2>
+    </div>
+    <div class="card-grid cols-3 stagger" style="gap:16px;">
+      <div class="stat-card" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.12);">
+        <div class="num" style="color:var(--gold);"><span data-count="500" data-suffix="+">0</span></div>
+        <div class="lab" style="color:rgba(255,255,255,0.6);">Systems installed</div>
+      </div>
+      <div class="stat-card" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.12);">
+        <div class="num" style="color:var(--gold);"><span data-count="12" data-suffix="">0</span></div>
+        <div class="lab" style="color:rgba(255,255,255,0.6);">Technicians</div>
+      </div>
+      <div class="stat-card" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.12);">
+        <div class="num" style="color:var(--gold);"><span data-count="10" data-suffix="yr">0</span></div>
+        <div class="lab" style="color:rgba(255,255,255,0.6);">Warranty offered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--navy); color:#fff; text-align:center; padding:56px 20px;">
+  <div class="wrap reveal">
+    <h2 style="color:#fff; margin-bottom:12px;">Want to know if solar works for you?</h2>
+    <p style="color:rgba(255,255,255,0.7); margin-bottom:26px;">Book a free, no-obligation site survey.</p>
+    <a href="#contact" data-nav="contact" data-anchor="booking" class="btn primary">Book a Free Survey</a>
+  </div>
+</section>
+</main>
+
+<main class="page" id="page-services">
+<div class="page-banner">
+  <div class="wrap">
+    <div class="eyebrow">What We Offer</div>
+    <h1>Solar services, start to finish.</h1>
+    <p>From your first site survey to ongoing maintenance — we handle the whole journey.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="card-grid cols-2 stagger">
+      <div class="card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4"/><path d="M9 21H5a2 2 0 0 1-2-2v-4"/><path d="M15 3h4a2 2 0 0 1 2 2v4"/><path d="M15 21h4a2 2 0 0 0 2-2v-4"/></svg></div>
+        <h3>Free Site Survey</h3>
+        <p>We visit your home or business, assess roof space, sunlight exposure, and your typical power usage — completely free, no pressure to commit.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <h3>Custom System Design</h3>
+        <p>Every system is sized to your actual usage — panels, inverter, and battery capacity chosen to match, not oversold.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11v2"/><path d="M10 11v2"/></svg></div>
+        <h3>Professional Installation</h3>
+        <p>Trained, certified technicians handle mounting, wiring and safety testing — installs are clean, code-compliant, and inspected.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2"/><path d="M23 13v-2"/><path d="M5 10v4"/></svg></div>
+        <h3>Battery Backup</h3>
+        <p>Add battery storage to keep essentials running through outages — fridges, lights, routers, and more.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a4 4 0 0 1-5.4 5.4L6.5 20.5a2 2 0 0 1-3-3L12.4 8.6a4 4 0 0 1 5.4-5.4z"/></svg></div>
+        <h3>Maintenance &amp; Repairs</h3>
+        <p>Scheduled servicing plus repair callouts for existing systems — ours or ones installed by someone else.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <h3>Remote Monitoring</h3>
+        <p>Track your system's performance and energy savings from your phone, so you always know it's working right.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="panel-strip"></div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">who we serve</div>
+      <h2>Homes and businesses alike</h2>
+    </div>
+    <div class="card-grid cols-2 stagger">
+      <div class="card">
+        <h3>Residential</h3>
+        <p>Single homes, duplexes and apartment blocks — sized for family usage, with optional battery backup for outages.</p>
+      </div>
+      <div class="card">
+        <h3>Commercial</h3>
+        <p>Shops, offices and small industrial sites — designed around business hours and heavier daytime loads.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--navy); color:#fff; text-align:center; padding:56px 20px;">
+  <div class="wrap reveal">
+    <h2 style="color:#fff; margin-bottom:12px;">Not sure which service you need?</h2>
+    <p style="color:rgba(255,255,255,0.7); margin-bottom:26px;">Book a free survey and we'll recommend the right fit.</p>
+    <a href="#contact" data-nav="contact" data-anchor="booking" class="btn primary">Book a Free Survey</a>
+  </div>
+</section>
+</main>
+
+<main class="page" id="page-projects">
+<div class="page-banner">
+  <div class="wrap">
+    <div class="eyebrow">Our Work</div>
+    <h1>Systems we've installed.</h1>
+    <p>A look at the range of homes and businesses we've powered with solar.</p>
+  </div>
+</div>
+
+<section class="projects-section" style="padding-top:48px;">
+  <div class="wrap">
+    <div class="proj-grid stagger">
+
+      <div class="proj-card">
+        <div class="proj-visual"><svg viewBox="0 0 300 140" preserveAspectRatio="none" width="100%" height="100%">
+          <rect width="300" height="140" fill="#0d2438"/>
+          <g fill="#f59e0b" opacity="0.85"><rect x="20" y="40" width="60" height="36" rx="2"/><rect x="90" y="40" width="60" height="36" rx="2"/><rect x="160" y="40" width="60" height="36" rx="2"/><rect x="20" y="80" width="60" height="36" rx="2"/><rect x="90" y="80" width="60" height="36" rx="2"/><rect x="160" y="80" width="60" height="36" rx="2"/></g>
+        </svg></div>
+        <div class="proj-body">
+          <span class="tag">Residential · Enugu</span>
+          <h3>5kW Rooftop System</h3>
+          <p>Full home coverage with battery backup for a family residence.</p>
+          <div class="proj-stats"><div><div class="v">5kW</div><div class="l">System size</div></div><div><div class="v">40%</div><div class="l">Bill reduction</div></div></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-visual"><svg viewBox="0 0 300 140" preserveAspectRatio="none" width="100%" height="100%">
+          <rect width="300" height="140" fill="#0d2438"/>
+          <g fill="#fbbf24" opacity="0.85"><rect x="15" y="30" width="40" height="28" rx="2"/><rect x="60" y="30" width="40" height="28" rx="2"/><rect x="105" y="30" width="40" height="28" rx="2"/><rect x="150" y="30" width="40" height="28" rx="2"/><rect x="195" y="30" width="40" height="28" rx="2"/><rect x="15" y="62" width="40" height="28" rx="2"/><rect x="60" y="62" width="40" height="28" rx="2"/><rect x="105" y="62" width="40" height="28" rx="2"/><rect x="150" y="62" width="40" height="28" rx="2"/><rect x="195" y="62" width="40" height="28" rx="2"/></g>
+        </svg></div>
+        <div class="proj-body">
+          <span class="tag">Commercial · Awka</span>
+          <h3>15kW Business Array</h3>
+          <p>Rooftop install for a retail shop with high daytime energy use.</p>
+          <div class="proj-stats"><div><div class="v">15kW</div><div class="l">System size</div></div><div><div class="v">55%</div><div class="l">Bill reduction</div></div></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-visual"><svg viewBox="0 0 300 140" preserveAspectRatio="none" width="100%" height="100%">
+          <rect width="300" height="140" fill="#0d2438"/>
+          <g fill="#f59e0b" opacity="0.75"><rect x="30" y="35" width="50" height="30" rx="2"/><rect x="90" y="35" width="50" height="30" rx="2"/><rect x="150" y="35" width="50" height="30" rx="2"/><rect x="210" y="35" width="50" height="30" rx="2"/><rect x="30" y="72" width="50" height="30" rx="2"/><rect x="90" y="72" width="50" height="30" rx="2"/><rect x="150" y="72" width="50" height="30" rx="2"/><rect x="210" y="72" width="50" height="30" rx="2"/></g>
+        </svg></div>
+        <div class="proj-body">
+          <span class="tag">Residential · Owerri</span>
+          <h3>8kW Duplex Install</h3>
+          <p>Two-storey home with a dedicated battery room and remote monitoring app.</p>
+          <div class="proj-stats"><div><div class="v">8kW</div><div class="l">System size</div></div><div><div class="v">48%</div><div class="l">Bill reduction</div></div></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-visual"><svg viewBox="0 0 300 140" preserveAspectRatio="none" width="100%" height="100%">
+          <rect width="300" height="140" fill="#0d2438"/>
+          <g fill="#fbbf24" opacity="0.8"><rect x="20" y="25" width="35" height="24" rx="2"/><rect x="60" y="25" width="35" height="24" rx="2"/><rect x="100" y="25" width="35" height="24" rx="2"/><rect x="140" y="25" width="35" height="24" rx="2"/><rect x="180" y="25" width="35" height="24" rx="2"/><rect x="220" y="25" width="35" height="24" rx="2"/><rect x="20" y="54" width="35" height="24" rx="2"/><rect x="60" y="54" width="35" height="24" rx="2"/><rect x="100" y="54" width="35" height="24" rx="2"/><rect x="140" y="54" width="35" height="24" rx="2"/><rect x="180" y="54" width="35" height="24" rx="2"/><rect x="220" y="54" width="35" height="24" rx="2"/><rect x="20" y="83" width="35" height="24" rx="2"/><rect x="60" y="83" width="35" height="24" rx="2"/><rect x="100" y="83" width="35" height="24" rx="2"/><rect x="140" y="83" width="35" height="24" rx="2"/><rect x="180" y="83" width="35" height="24" rx="2"/><rect x="220" y="83" width="35" height="24" rx="2"/></g>
+        </svg></div>
+        <div class="proj-body">
+          <span class="tag">Commercial · Enugu</span>
+          <h3>30kW Warehouse Array</h3>
+          <p>Large rooftop install cutting daytime diesel generator dependency significantly.</p>
+          <div class="proj-stats"><div><div class="v">30kW</div><div class="l">System size</div></div><div><div class="v">60%</div><div class="l">Diesel cut</div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--navy); color:#fff; text-align:center; padding:56px 20px;">
+  <div class="wrap reveal">
+    <h2 style="color:#fff; margin-bottom:12px;">Your project could be next.</h2>
+    <p style="color:rgba(255,255,255,0.7); margin-bottom:26px;">Book a free site survey and let's talk about what's possible for your roof.</p>
+    <a href="#contact" data-nav="contact" data-anchor="booking" class="btn primary">Book a Free Survey</a>
+  </div>
+</section>
+</main>
+
+<main class="page" id="page-contact">
+<div class="page-banner">
+  <div class="wrap">
+    <div class="eyebrow">Get In Touch</div>
+    <h1>Let's talk solar.</h1>
+    <p>Reach out directly, or book a free site survey below.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="contact-info-grid stagger">
+      <div class="contact-info-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4C7.6 4 4 7.6 4 12.05c0 1.42.37 2.8 1.08 4.02L4 20l4.05-1.06a8.05 8.05 0 0 0 3.99 1.02h.01c4.45 0 8.05-3.6 8.05-8.05 0-2.15-.84-4.17-2.5-5.59z"/></svg></div>
+        <div><span class="lab">WhatsApp / Phone</span><div class="val">0800 000 0000</div></div>
+      </div>
+      <div class="contact-info-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div><span class="lab">Email</span><div class="val">hello@lumorasolar.com</div></div>
+      </div>
+      <div class="contact-info-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><span class="lab">Location</span><div class="val">Enugu, Nigeria</div></div>
+      </div>
+      <div class="contact-info-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <div><span class="lab">Hours</span><div class="val">Mon–Sat, 8am–6pm</div></div>
+      </div>
+    </div>
+    <div class="map-frame reveal">
+      <iframe loading="lazy" src="https://www.google.com/maps?q=Enugu,+Nigeria&output=embed" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="panel-strip"></div>
+
+<section id="booking">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">book a survey</div>
+      <h2>Book your free site survey</h2>
+      <p>Fill this in and it opens a pre-filled WhatsApp message straight to our team — we'll confirm a date with you directly.</p>
+    </div>
+
+    <form class="form-card reveal" id="bookingForm">
+      <div class="form-row two" style="display:grid;">
+        <div class="field"><label>Full Name</label><input type="text" id="bname" required placeholder="e.g. Chidi Okafor"></div>
+        <div class="field"><label>Phone Number</label><input type="tel" id="bphone" required placeholder="e.g. 080 000 00000"></div>
+      </div>
+      <div class="field">
+        <label>What are you interested in?</label>
+        <select id="bservice" required>
+          <option value="" disabled selected>Select a service</option>
+          <option>Free Site Survey</option>
+          <option>Residential Installation</option>
+          <option>Commercial Installation</option>
+          <option>Battery Backup Add-on</option>
+          <option>Maintenance / Repair</option>
+        </select>
+      </div>
+      <div class="field"><label>Property Address</label><input type="text" id="baddress" placeholder="Where should we come for the survey?"></div>
+      <div class="field"><label>Preferred Date</label><input type="date" id="bdate"></div>
+      <div class="field"><label>Anything else we should know?</label><textarea id="bmsg" placeholder="Roof size, current power setup, budget range, etc."></textarea></div>
+      <button type="submit" class="btn primary">Send Booking to WhatsApp</button>
+      <p class="form-note">This opens WhatsApp with your details pre-filled — nothing is sent until you hit send there too.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="#EA580C"/><g stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v2.5"/><path d="M12 19.5V22"/><path d="M22 12h-2.5"/><path d="M4.5 12H2"/></g></svg>
+        Lumora Solar
+      </div>
+      <div class="foot-links">
+        <a href="#home" data-nav="home">Home</a><a href="#about" data-nav="about">About</a><a href="#services" data-nav="services">Services</a><a href="#projects" data-nav="projects">Projects</a><a href="#contact" data-nav="contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Lumora Solar. Clean energy for homes &amp; businesses.</span>
+      <span class="foot-credit">Built by <a href="https://wa.me/2347060537291" target="_blank">FavyWeb 💬</a></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" id="bottomNav">
+  <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a href="#about" data-nav="about"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/></svg>About</a>
+  <a href="#services" data-nav="services"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 11-14h-7l1-6z"/></svg>Services</a>
+  <a href="#projects" data-nav="projects"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Projects</a>
+  <a href="#contact" data-nav="contact"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 6l8 7 8-7"/></svg>Contact</a>
+</nav>
+
+<a class="wa-float" href="https://wa.me/2348000000000" target="_blank" aria-label="Chat on WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4C7.6 4 4 7.6 4 12.05c0 1.42.37 2.8 1.08 4.02L4 20l4.05-1.06a8.05 8.05 0 0 0 3.99 1.02h.01c4.45 0 8.05-3.6 8.05-8.05 0-2.15-.84-4.17-2.5-5.59zM12.05 18.53h-.01a6.7 6.7 0 0 1-3.4-.93l-.24-.15-2.4.63.64-2.34-.16-.24a6.69 6.69 0 0 1-1.03-3.58c0-3.7 3.01-6.71 6.71-6.71 1.79 0 3.47.7 4.74 1.96a6.65 6.65 0 0 1 1.96 4.74c0 3.7-3.01 6.62-6.81 6.62zm3.68-4.99c-.2-.1-1.19-.59-1.37-.66-.18-.07-.32-.1-.45.1-.13.2-.51.65-.63.78-.12.13-.23.15-.43.05-.2-.1-.86-.32-1.63-1.01-.6-.54-1.01-1.2-1.13-1.4-.12-.2-.01-.31.09-.4.09-.09.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.45-1.09-.62-1.49-.16-.39-.33-.34-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.25-.18.2-.7.68-.7 1.67s.72 1.94.82 2.07c.1.13 1.41 2.15 3.42 3.02.48.21.85.33 1.14.42.48.15.92.13 1.26.08.38-.06 1.19-.49 1.36-.96.17-.47.17-.87.12-.96-.05-.09-.18-.14-.38-.24z" fill="#fff"/></svg>
+</a>
+
+<script>
+// mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+if(navToggle && navLinks){
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+}
+
+// scroll reveal
+const revealEls = document.querySelectorAll('.reveal, .stagger');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+      io.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+revealEls.forEach(el => io.observe(el));
+
+// animated counters
+const counters = document.querySelectorAll('[data-count]');
+const cIo = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const el = entry.target;
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const decimals = el.dataset.count.includes('.') ? 1 : 0;
+      let start = 0;
+      const duration = 1400;
+      const startTime = performance.now();
+      function tick(now){
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = start + (target - start) * eased;
+        el.textContent = val.toFixed(decimals) + suffix;
+        if(progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      cIo.unobserve(el);
+    }
+  });
+}, {threshold:0.4});
+counters.forEach(el => cIo.observe(el));
+
+document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
+
+// booking form -> WhatsApp
+const LUMORA_WHATSAPP = "2348000000000"; // demo number — replace with real business WhatsApp
+const bookingForm = document.getElementById('bookingForm');
+if(bookingForm){
+  bookingForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('bname').value.trim();
+    const phone = document.getElementById('bphone').value.trim();
+    const service = document.getElementById('bservice').value;
+    const address = document.getElementById('baddress').value.trim();
+    const date = document.getElementById('bdate').value;
+    const msg = document.getElementById('bmsg').value.trim();
+
+    let text = `Hello Lumora Solar, I'd like to book a consultation.\n\n`;
+    text += `Name: ${name}\nPhone: ${phone}\nService: ${service}\n`;
+    if(address) text += `Address: ${address}\n`;
+    if(date) text += `Preferred date: ${date}\n`;
+    if(msg) text += `Details: ${msg}\n`;
+
+    const url = `https://wa.me/${LUMORA_WHATSAPP}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+  });
+}
+
+
+// ---- page routing ----
+const pages = document.querySelectorAll('.page');
+const navItems = document.querySelectorAll('[data-nav]');
+
+function showPage(name, anchor){
+  if(!document.getElementById('page-' + name)) name = 'home';
+  pages.forEach(p => p.classList.toggle('active', p.id === 'page-' + name));
+  navItems.forEach(a => {
+    if(a.closest('.nav-links') || a.closest('.foot-links') || a.closest('.bottom-nav')){
+      a.classList.toggle('active', a.dataset.nav === name);
+    }
+  });
+  if(navLinks) navLinks.classList.remove('open');
+  if(anchor){
+    setTimeout(() => {
+      const el = document.getElementById(anchor);
+      if(el) el.scrollIntoView({behavior:'smooth'});
+    }, 50);
+  } else {
+    window.scrollTo(0,0);
+  }
+  history.replaceState(null, '', '#' + name);
+}
+
+navItems.forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    showPage(a.dataset.nav, a.dataset.anchor);
+  });
+});
+
+window.addEventListener('hashchange', () => {
+  showPage(location.hash.replace('#','') || 'home');
+});
+
+showPage(location.hash.replace('#','') || 'home');
+
+</script>
+
+</body>
+</html>
